@@ -47,6 +47,13 @@ Frontend base: [EcoRed estática](https://github.com/adanbeltran/ecored-estatica
 
 Si Always Free no está disponible en la región principal de la cuenta, utiliza una instancia proporcionada por el docente. No contrates recursos de pago sin autorización.
 
+
+**Mis evidencias:**
+
+Creé la base EcoRed en OCI y comprobé que estuviera disponible y en Always Free.
+
+![Evidencia del paso 1.1](evidencias/evidencia-03.jpg)
+
 ### Paso 1.2. Configurar el acceso a la base de datos
 
 Durante la creación, o posteriormente desde **Network / Edit** o **More actions / Update network access**:
@@ -170,6 +177,13 @@ cd ecored-oracle
 code .
 ```
 
+
+**Mis evidencias:**
+
+Cloné el repositorio del profesor para descargar el código de EcoRed en mi computador.
+
+![Evidencia del paso 2.1](evidencias/evidencia-01.jpg)
+
 ### Paso 2.2. Identificar los archivos
 
 ```text
@@ -186,6 +200,13 @@ ecored-oracle/
 ```
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
+
+
+**Mis evidencias:**
+
+Abrí el proyecto en VS Code y revisé sus archivos principales.
+
+![Evidencia del paso 2.2](evidencias/evidencia-02.jpg)
 
 ## Fase 3. Configurar la conexión a Oracle
 
@@ -223,6 +244,13 @@ DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
 
+
+**Mis evidencias:**
+
+Configuré el archivo de conexión; recorté la captura para proteger mis credenciales.
+
+![Evidencia del paso 3.2](evidencias/evidencia-04.jpg)
+
 ## Fase 4. Ejecutar y probar desde VS Code
 
 ### Paso 4.1. Instalar las dependencias
@@ -231,6 +259,8 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+**Dificultad:** La instalación de dependencias falló al intentar compilar `cryptography`; la resolví usando Python 3.12 y paquetes binarios compatibles.
 
 ### Paso 4.2. Ejecutar el backend
 
@@ -246,6 +276,13 @@ Abre http://localhost:5000/api/estado. El resultado esperado es:
 
 Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las credenciales.
 
+
+**Mis evidencias:**
+
+Probé el endpoint de estado y confirmé la conexión con el esquema ECORED.
+
+![Evidencia del paso 4.2](evidencias/evidencia-05.jpg)
+
 ### Paso 4.3. Registrar una empresa
 
 Abre http://localhost:5000, utiliza el acceso simulado y registra:
@@ -258,6 +295,17 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 | Sector | Reciclaje |
 
 Pulsa **Guardar empresa**.
+
+
+**Mis evidencias:**
+
+Guardé una empresa desde el formulario y la aplicación confirmó el registro.
+
+![Evidencia del paso 4.3](evidencias/evidencia-06.jpg)
+
+Comprobé que Reciclar Bogotá apareciera en la lista de empresas registradas.
+
+![Evidencia del paso 4.3](evidencias/evidencia-07.jpg)
 
 ### Paso 4.4. Registrar un material
 
@@ -272,6 +320,13 @@ En Materiales registra:
 | Ubicación | Bodega principal |
 
 Pulsa **Guardar publicación**.
+
+
+**Mis evidencias:**
+
+Registré una publicación de cartón asociada a Reciclar Bogotá.
+
+![Evidencia del paso 4.4](evidencias/evidencia-08.jpg)
 
 ### Paso 4.5. Verificar la información en Oracle
 
@@ -292,6 +347,17 @@ JOIN materiales m ON e.id_empresa = m.id_empresa;
 
 Detén el backend con `Ctrl+C`.
 
+
+**Mis evidencias:**
+
+Consulté la tabla de materiales en Oracle y encontré el registro creado.
+
+![Evidencia del paso 4.5](evidencias/evidencia-09.jpg)
+
+Usé una consulta JOIN para comprobar la relación entre la empresa y su material.
+
+![Evidencia del paso 4.5](evidencias/evidencia-10.jpg)
+
 ## Fase 5. Construir y ejecutar el contenedor Docker
 
 ### Paso 5.1. Crear el Dockerfile
@@ -311,6 +377,13 @@ CMD ["python", "app.py"]
 
 `FROM` selecciona Python, `WORKDIR` establece la carpeta de trabajo, `COPY` copia archivos, `RUN` instala dependencias, `EXPOSE` documenta el puerto y `CMD` inicia el backend.
 
+
+**Mis evidencias:**
+
+Creé el Dockerfile con los pasos para preparar y ejecutar la aplicación.
+
+![Evidencia del paso 5.1](evidencias/evidencia-11.jpg)
+
 ### Paso 5.2. Construir la imagen
 
 Abre Docker Desktop y ejecuta en la terminal:
@@ -322,6 +395,17 @@ docker images
 
 En **Images** comprueba que aparezca `ecored-oracle:v1`.
 
+
+**Mis evidencias:**
+
+Al principio la construcción falló porque Docker no encontró el Dockerfile en la carpeta actual; volví a ejecutar el comando desde el proyecto.
+
+![Evidencia del paso 5.2](evidencias/evidencia-12.jpg)
+
+Construí la imagen y confirmé que ecored-oracle:v1 apareciera en Docker Desktop.
+
+![Evidencia del paso 5.2](evidencias/evidencia-13.jpg)
+
 ### Paso 5.3. Ejecutar el contenedor
 
 ```powershell
@@ -330,9 +414,31 @@ docker run -d --name ecored-container -p 127.0.0.1:8080:5000 --env-file .env eco
 
 `-p` conecta el puerto 8080 local con el 5000 del contenedor. `--env-file` proporciona las variables de conexión sin incorporarlas a la imagen. En Docker Desktop selecciona **Containers** y comprueba el estado del contenedor.
 
+
+**Mis evidencias:**
+
+Ejecuté el contenedor y comprobé en Docker Desktop que estuviera activo.
+
+![Evidencia del paso 5.3](evidencias/evidencia-14.jpg)
+
 ### Paso 5.4. Probar la aplicación
 
 Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los registros existentes y registra otra empresa y otro material. Verifica los nuevos datos en Oracle con las consultas del paso 4.5.
+
+
+**Mis evidencias:**
+
+Desde la aplicación agregué otra empresa y comprobé que se mostrara en la lista.
+
+![Evidencia del paso 5.4](evidencias/evidencia-15.jpg)
+
+Registré una publicación de vidrio asociada a la nueva empresa.
+
+![Evidencia del paso 5.4](evidencias/evidencia-16.jpg)
+
+Consulté Oracle y verifiqué que las dos empresas estuvieran relacionadas con sus materiales.
+
+![Evidencia del paso 5.4](evidencias/evidencia-17.jpg)
 
 ### Paso 5.5. Comprobar la persistencia de los datos
 
@@ -342,6 +448,17 @@ docker start ecored-container
 ```
 
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
+
+
+**Mis evidencias:**
+
+Detuve y reinicié el contenedor para probar la persistencia de los datos.
+
+![Evidencia del paso 5.5](evidencias/evidencia-18.jpg)
+
+Después del reinicio comprobé que las publicaciones seguían disponibles en la aplicación.
+
+![Evidencia del paso 5.5](evidencias/evidencia-19.jpg)
 
 ## Reto y entregable
 
